@@ -1,4 +1,4 @@
-# Corebound: Frostcore (Christmas Side-Quest GDD)
+# Project: Harvester - Game Design Document
 
 **Hard Deadline:** Before **2026-12-20** (Target Release Candidate: **2026-12-19**)
 **Core Inspiration:** Corebound (Overcurve) + Slotbound (Steam App 4459590) + *Among Us vs. Santa 1-4* (Thatonefigoh)
