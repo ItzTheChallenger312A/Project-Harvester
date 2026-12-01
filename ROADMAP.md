@@ -4,11 +4,11 @@
 - **Release Candidate Target:** 2026-12-19 (Hard Cutoff: < 2026-12-20)
 
 ## Milestone 1: Core Combat & Loadout Foundation (Dec 01 - Dec 06)
-- [ ] Initialize engine project & runnable build/test pipeline
-- [ ] 2D side-scrolling player controller (Jump, Double-Jump/Hookshot, Dash)
-- [ ] 3 Hulls (*Sleigh-Crawler*, *Blizzard-Dasher*, *Icebreaker-Tank*) + Weapon/Tech slot system
+- [x] Initialize engine project & runnable build/test pipeline
+- [x] 2D side-scrolling player controller (Jump, Double-Jump/Hookshot, Dash)
+- [x] 3 Hulls (*Sleigh-Crawler*, *Blizzard-Dasher*, *Icebreaker-Tank*) + Weapon/Tech slot system
 - [ ] Zone 1 (*Frozen Scrapyard*) procedural sector + basic enemies + Loot drop + Collector Drone
-- [ ] Workshop Loadout UI with live **Effective Stats** & **Sandbox Dummy**
+- [x] Workshop Loadout UI with live **Effective Stats** & **Sandbox Dummy**
 
 ## Milestone 2: Progression, Slotbound Sub-Mechanics & Zones 2-3 (Dec 07 - Dec 13)
 - [ ] Fusing (*1 to *7) + **Smart Multi-Merge** (1-click upgrade with Loadout lock protection)
