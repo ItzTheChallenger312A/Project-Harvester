@@ -1,0 +1,593 @@
+{
+  "assets": [
+    {
+      "id": "hull_crawler",
+      "path": "assets/sprites/hull_crawler.png",
+      "role": "player_hull",
+      "size": [
+        48,
+        48
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "hull_dasher",
+      "path": "assets/sprites/hull_dasher.png",
+      "role": "player_hull",
+      "size": [
+        48,
+        48
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "hull_tank",
+      "path": "assets/sprites/hull_tank.png",
+      "role": "player_hull",
+      "size": [
+        56,
+        48
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "hull_strider",
+      "path": "assets/sprites/hull_strider.png",
+      "role": "player_hull",
+      "size": [
+        48,
+        52
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "drone_gift",
+      "path": "assets/sprites/drone_gift.png",
+      "role": "companion",
+      "size": [
+        24,
+        24
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "drone_combat",
+      "path": "assets/sprites/drone_combat.png",
+      "role": "companion",
+      "size": [
+        24,
+        24
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "drone_jester",
+      "path": "assets/sprites/drone_jester.png",
+      "role": "companion",
+      "size": [
+        24,
+        24
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "proj_bolt",
+      "path": "assets/sprites/proj_bolt.png",
+      "role": "projectile",
+      "size": [
+        16,
+        8
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "proj_mortar",
+      "path": "assets/sprites/proj_mortar.png",
+      "role": "projectile",
+      "size": [
+        16,
+        16
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "proj_icicle",
+      "path": "assets/sprites/proj_icicle.png",
+      "role": "projectile",
+      "size": [
+        20,
+        8
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "enemy_box",
+      "path": "assets/sprites/enemy_box.png",
+      "role": "enemy",
+      "size": [
+        36,
+        36
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "enemy_springling",
+      "path": "assets/sprites/enemy_springling.png",
+      "role": "enemy",
+      "size": [
+        36,
+        44
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "enemy_sentry",
+      "path": "assets/sprites/enemy_sentry.png",
+      "role": "enemy",
+      "size": [
+        36,
+        36
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "enemy_flareling",
+      "path": "assets/sprites/enemy_flareling.png",
+      "role": "enemy",
+      "size": [
+        36,
+        36
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "enemy_thumper",
+      "path": "assets/sprites/enemy_thumper.png",
+      "role": "enemy",
+      "size": [
+        48,
+        48
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "enemy_pyroclast",
+      "path": "assets/sprites/enemy_pyroclast.png",
+      "role": "enemy",
+      "size": [
+        56,
+        36
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "enemy_spectrum",
+      "path": "assets/sprites/enemy_spectrum.png",
+      "role": "secret_enemy",
+      "size": [
+        44,
+        44
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "enemy_voltheart",
+      "path": "assets/sprites/enemy_voltheart.png",
+      "role": "secret_enemy",
+      "size": [
+        44,
+        44
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "boss_dreadnought",
+      "path": "assets/sprites/boss_dreadnought.png",
+      "role": "boss",
+      "size": [
+        64,
+        64
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "boss_orbital",
+      "path": "assets/sprites/boss_orbital.png",
+      "role": "boss",
+      "size": [
+        64,
+        64
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "boss_stridelord",
+      "path": "assets/sprites/boss_stridelord.png",
+      "role": "boss",
+      "size": [
+        72,
+        80
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "boss_santa",
+      "path": "assets/sprites/boss_santa.png",
+      "role": "boss",
+      "size": [
+        80,
+        80
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "boss_grinch",
+      "path": "assets/sprites/boss_grinch.png",
+      "role": "boss",
+      "size": [
+        64,
+        72
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "boss_super_santa",
+      "path": "assets/sprites/boss_super_santa.png",
+      "role": "boss",
+      "size": [
+        84,
+        84
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "pickup_part",
+      "path": "assets/sprites/pickup_part.png",
+      "role": "pickup",
+      "size": [
+        24,
+        24
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "pickup_token",
+      "path": "assets/sprites/pickup_token.png",
+      "role": "pickup",
+      "size": [
+        20,
+        20
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "pickup_shard",
+      "path": "assets/sprites/pickup_shard.png",
+      "role": "pickup",
+      "size": [
+        20,
+        20
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "crate_winter",
+      "path": "assets/sprites/crate_winter.png",
+      "role": "world",
+      "size": [
+        40,
+        36
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "gate_portal",
+      "path": "assets/sprites/gate_portal.png",
+      "role": "world",
+      "size": [
+        48,
+        80
+      ],
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "sfx_shoot",
+      "path": "assets/audio/sfx_shoot.wav",
+      "role": "sfx",
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "sfx_mortar",
+      "path": "assets/audio/sfx_mortar.wav",
+      "role": "sfx",
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "sfx_laser",
+      "path": "assets/audio/sfx_laser.wav",
+      "role": "sfx",
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "sfx_hit",
+      "path": "assets/audio/sfx_hit.wav",
+      "role": "sfx",
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "sfx_explosion",
+      "path": "assets/audio/sfx_explosion.wav",
+      "role": "sfx",
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "sfx_jump",
+      "path": "assets/audio/sfx_jump.wav",
+      "role": "sfx",
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "sfx_dash",
+      "path": "assets/audio/sfx_dash.wav",
+      "role": "sfx",
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "sfx_pickup",
+      "path": "assets/audio/sfx_pickup.wav",
+      "role": "sfx",
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "sfx_slot_spin",
+      "path": "assets/audio/sfx_slot_spin.wav",
+      "role": "ui_sfx",
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "sfx_slot_win",
+      "path": "assets/audio/sfx_slot_win.wav",
+      "role": "ui_sfx",
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "sfx_fuse",
+      "path": "assets/audio/sfx_fuse.wav",
+      "role": "ui_sfx",
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "sfx_boss_alert",
+      "path": "assets/audio/sfx_boss_alert.wav",
+      "role": "sfx",
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "bgm_workshop",
+      "path": "assets/audio/bgm_workshop.wav",
+      "role": "music",
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    },
+    {
+      "id": "bgm_combat",
+      "path": "assets/audio/bgm_combat.wav",
+      "role": "music",
+      "source": {
+        "kind": "procedural_script",
+        "tool": "tools/generate_assets.py"
+      },
+      "license": "CC0-1.0",
+      "technical_checks_passed": true
+    }
+  ]
+}

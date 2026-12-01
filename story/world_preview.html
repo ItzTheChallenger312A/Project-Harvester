@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project: Harvester — World Map & Destinations Preview</title>
+  <style>
+    :root {
+      --bg: #0c121b;
+      --panel: #131c29;
+      --card: #182334;
+      --border: #2b425c;
+      --text: #e6eef8;
+      --muted: #8ea4be;
+      --cyan: #56c8f5;
+      --gold: #f0b840;
+      --green: #45c87e;
+      --red: #e05656;
+      --magma: #f0783c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      padding: 18px 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      letter-spacing: 0.02em;
+    }
+    .badge-rule {
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(86, 200, 245, 0.12);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+    }
+    .toolbar {
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      background: #101823;
+    }
+    button.filter-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    button.filter-btn.active {
+      background: #1e3752;
+      border-color: var(--cyan);
+      color: #fff;
+    }
+    .search-box {
+      margin-left: auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 4px;
+      min-width: 220px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      min-height: calc(100vh - 115px);
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .zone-list {
+      border-right: 1px solid var(--border);
+      padding: 12px;
+      overflow-y: auto;
+      max-height: calc(100vh - 115px);
+    }
+    .zone-item {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 6px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .zone-item:hover { border-color: var(--cyan); }
+    .zone-item.selected {
+      border-color: var(--gold);
+      background: #1d2a3d;
+    }
+    .zone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+    .zone-meta {
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 0.72rem;
+      border: 1px solid var(--border);
+    }
+    .tag.hub { color: var(--green); border-color: var(--green); }
+    .tag.boss { color: var(--red); border-color: var(--red); }
+    .tag.magma { color: var(--magma); border-color: var(--magma); }
+    .detail-pane {
+      padding: 20px 24px;
+      overflow-y: auto;
+    }
+    .detail-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .detail-card h2 {
+      margin: 0 0 8px 0;
+      font-size: 1.25rem;
+      color: var(--cyan);
+    }
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .sub-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+    .sub-card strong { color: var(--gold); display: block; margin-bottom: 4px; }
+    .flow-strip {
+      padding: 10px 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .note-area {
+      width: 100%;
+      min-height: 76px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px;
+      font-family: inherit;
+      margin-top: 8px;
+    }
+    .action-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .btn-primary {
+      background: #1d4032;
+      color: #fff;
+      border: 1px solid var(--green);
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Project: Harvester — World Map Preview (Khu 0 → Khu 15)</h1>
+    <span class="badge-rule">Độ rộng toàn bộ 16 map: CỐ ĐỊNH (Độ khó ★1–★6 chỉ tăng quái)</span>
+  </header>
+
+  <div class="toolbar">
+    <button class="filter-btn active" data-filter="all">Tất cả (16)</button>
+    <button class="filter-btn" data-filter="hub">Hub / An toàn</button>
+    <button class="filter-btn" data-filter="boss">Có Boss / Đối đầu</button>
+    <button class="filter-btn" data-filter="sub">Có Sub-area / Challenge</button>
+    <input class="search-box" id="searchInput" type="text" placeholder="Tìm khu, NPC, boss, sub-area..." />
+  </div>
+
+  <div class="layout">
+    <aside class="zone-list" id="zoneList"></aside>
+    <main class="detail-pane" id="detailPane"></main>
+  </div>
+
+  <script>
+    const ZONES = [
+      {
+        id: 0, name: "Làng Aeronati", en: "Hub Khởi Đầu", type: "hub", sectors: "Hub",
+        summary: "Xóm 15 người quanh Cây Thông Lớn. Đêm mất quà: Crawler ★6 bị đánh rớt về ★1, tái chế 1 khẩu súng rồi lên đường.",
+        links: "Thông ra Khu 1 (Recycling Scraps)",
+        subs: [
+          { title: "15 Dân Làng", desc: "2 kỹ sư chip, 2 thợ máy/cơ khí, 1 thợ rèn, 2 nhặt phế liệu, 2 trinh sát, 2 thương lái (mua quà nhiễm), 2 hậu cần, 1 ghi chép, 1 trưởng làng." },
+          { title: "Sub-area: Old Root Cellar", desc: "Hầm gốc thông dưới làng, đặt Sandbox Dummy để test DPS." },
+          { title: "Challenge: Root Gauntlet", desc: "Phòng tập dượt cuối hầm gốc thông, nhận Tokens khởi đầu." }
+        ]
+      },
+      {
+        id: 1, name: "Recycling Scraps", en: "Bãi Phế Liệu Tái Chế", type: "boss", sectors: "3 khu cố định",
+        summary: "Nơi mọi thứ bắt đầu. Máy thu gom nổi đèn đỏ vì Nhiễu Huyết; vẫn còn vết bánh xe trượt tuyết của Santa.",
+        links: "Khu 0 → Khu 1 → Khu 2",
+        subs: [
+          { title: "1-1: Sorting Outskirts", desc: "Địa hình lên xuống nhẹ + bậc thang thấp làm quen. Rẽ xuống Sub-area: Frost Drain." },
+          { title: "1-2: Frozen Conveyors", desc: "Cầu thang một chiều nhiều tầng, NPC Thợ Phế Liệu Bị Kẹt, quái bí mật Spectrum, Challenge: Overload Bay." },
+          { title: "1-3: Compactor Arena", desc: "Boss Dreadnought. Hạ trực diện, dụ vào Máy Ép Thủy Lực, hoặc lách ống thông gió trên trần kiểu Silksong." }
+        ]
+      },
+      {
+        id: 2, name: "Abandoned Mineshaft", en: "Hầm Mỏ Bị Bỏ Hoang", type: "boss", sectors: "4 khu cố định",
+        summary: "Mỏ cạn kiệt do khai thác quá mức, cũng là con đường duy nhất xuyên núi ra ngoài trời.",
+        links: "Khu 1 → Khu 2 → Khu 3",
+        subs: [
+          { title: "2-1: Timbered Shafthead", desc: "Đường ray xe goòng, mìn treo nổ 2 chiều, NPC Thợ Mỏ Cũ." },
+          { title: "2-2: Hollowed Veins", desc: "Vũng nước ngầm lạnh, Sub-area: Ngách Mạch Ngập Nước (Sunken Vein Pocket), Voltheart, Challenge: Collapsed Seam." },
+          { title: "2-3: Deep Bore Pit", desc: "Giếng đứng nhiều tầng bậc thang, hồ nước ngầm sâu truyền điện khi Voltstriker phóng xung." },
+          { title: "2-4: Outward Breach", desc: "Boss Lurkstrider hoặc kích nổ xe goòng phá vòm đá thoát ra ngoài núi." }
+        ]
+      },
+      {
+        id: 3, name: "Aerial Forest", en: "Khu Rừng Gió Nguyên Sơ", type: "boss", sectors: "5 khu cố định",
+        summary: "Rừng cổ thụ ngoài trời nhiều dây leo chằng chịt, luồng gió nâng và thỉnh thoảng có 2–3 drone bay ngang.",
+        links: "Khu 2 → Khu 3 (+ Xóm Tán Thấp, Hồ Lớn) → Khu 4",
+        subs: [
+          { title: "3-1 → 3-5: Tán Rừng Gió", desc: "Canopy Watcher (3-2), Challenge Tổ Drone Hoang (3-3), dấu vết cửa hàng phân phối (3-4), Boss Orbital / cắt dây neo (3-5)." },
+          { title: "Sub-region: Xóm Tán Thấp", desc: "Ngôi làng nhỏ thứ 2, đủ chức năng như Khu 0 nhưng vận hành chậm hơn." },
+          { title: "Sub-region: Hồ Lớn", desc: "Hồ nước khổng lồ thông liền Khu 4 và Khu 5, đi tuyến nào tới cũng chạm." }
+        ]
+      },
+      {
+        id: 4, name: "Grand Manufactory", en: "Nhà Máy Trung Tâm", type: "boss", sectors: "5 khu cố định",
+        summary: "Kết hợp Beacon City + Desolate Drains + Kinetic Workshop (riêng 4-3 hoàn toàn mới). Nhà máy nhỏ dùng điện thường.",
+        links: "Thông từ Hồ Lớn → Khu 4 → Khu 5",
+        subs: [
+          { title: "4-1 & 4-2: Floodgates & Drains", desc: "Bến xả thông ra Hồ Lớn và mê cung ống cống chật hẹp." },
+          { title: "4-3: Central Packaging Hub (Mới)", desc: "Dây chuyền đóng gói quà + Sub-domain Khu Nghiên Cứu (NPC Kỹ thuật viên Đóng Gói Ẩn Nấp đưa mã cửa cống tắt, tiết lộ sự thật quà nhiễm & nguồn gốc quái)." },
+          { title: "4-4: Kinetic Gearworks", desc: "Hố bánh răng, sàn chạy trên ray, Challenge Room phụ." },
+          { title: "4-5: Manufactory Apex", desc: "Chốt chặn cuối + Sub-domain Đài Quan Sát: thấy Santa đi phía trước và Boss cuối bám theo ở rất xa." }
+        ]
+      },
+      {
+        id: 5, name: "Signal Relay Outpost", en: "Trạm Phát Sóng (Mới)", type: "sub", sectors: "5 khu cố định",
+        summary: "Trạm phát sóng khá nhỏ nên phần lớn là hành trình hiểm trở ban đêm qua đồng bằng & Aerial Forest đêm, có thú săn mồi đêm.",
+        links: "Hồ Lớn → Khu 5 → Khu 6",
+        subs: [
+          { title: "5-1 & 5-2: Đồng Bằng & Rừng Đêm", desc: "Thú săn mồi đêm rình rập + drone bật đèn pha quét từ tán cây." },
+          { title: "5-3 & 5-4: Sườn Đá & Sân Trạm", desc: "Vách đá hẹp gió đêm, Sub-area: Chòi Gác Bỏ Không (NPC Người Đốt Đuốc Đêm đổi đồ tăng tầm nhìn & bẫy thú), Challenge: Trạm Biến Áp Đêm." },
+          { title: "5-5: Signal Spire", desc: "Kích hoạt ăng-ten khóa chính xác tọa độ Khu 6." }
+        ]
+      },
+      {
+        id: 6, name: "Power Grid Station", en: "Trạm Phát Điện (Mới)", type: "boss", sectors: "5 khu cố định",
+        summary: "Cung cấp điện cho đại nhà máy; nơi đánh Boss cuối thật sự lần 1.",
+        links: "Khu 5 → Khu 6 (cấp điện cho K8–9) → Khu 7",
+        subs: [
+          { title: "6-1 → 6-4: Cao Thế & Tua-bin", desc: "Hàng rào điện theo nhịp, Sub-area: Hầm Cáp Phụ (6-2), NPC Thợ Điện Cao Thế Kẹt Ca (ngắt cầu dao làm chậm tụ Boss) + Challenge: Khoang Xả Tụ (6-3), Cầu Cáp (6-4)." },
+          { title: "6-5: Main Generator Core", desc: "Đánh Boss cuối lần 1; Boss quá tải trạm điện để rút về sâu hơn." }
+        ]
+      },
+      {
+        id: 7, name: "Abyssal Trench", en: "Hệ Thống Đáy - Biển Sâu (Mới)", type: "sub", sectors: "5 khu cố định",
+        summary: "Đường hầm đáy biển nối tới núi lửa Khu 8, đồng thời bơm nước biển xử lý cho đại nhà máy.",
+        links: "Khu 6 → Khu 7 (cấp nước cho K8–9) → Khu 8",
+        subs: [
+          { title: "7-1 → 7-5: Đáy Biển & Trạm Bơm", desc: "Đường hầm hạ áp, tuabin hút nước, Sub-area: Xác Tàu Ngầm Cũ (7-3, NPC Thợ Lặn 'Bình Kính' đổi chip giảm cản nước), Challenge khoang lặn, cửa đẩy lên lòng núi." }
+        ]
+      },
+      {
+        id: 8, name: "Production Foundry", en: "Nhà Máy Sản Xuất (Boss Cuối)", type: "boss", sectors: "5 khu cố định",
+        summary: "Đại nhà máy cực lớn trong núi lửa chưa hoạt động (chạy bằng điện K6 + nước K7 + nhiệt K9). Nơi sản xuất cỗ máy chết chóc và cấy Nhiễu Huyết vào quà.",
+        links: "Khu 7 → Khu 8 → Sập bẫy rơi xuống Khu 9",
+        subs: [
+          { title: "8-1 → 8-4: Xưởng Núi Lửa", desc: "Khoang hơi nước, dây chuyền rèn, Phòng Cấy Nhiễu Quà (Sub-area Bể Làm Mát Ngầm có NPC Unit-09 Bot Lỗi chỉ điểm yếu Titan Forge + Challenge 8-3), Lò Đúc (8-4)." },
+          { title: "8-5: Foundry Sanctum", desc: "Đánh Boss cuối lần 2 → Boss kích hoạt bẫy sập sàn đẩy Crawler rơi xuống Khu 9." }
+        ]
+      },
+      {
+        id: 9, name: "Magmatic Cradle", en: "Nôi Dung Nham", type: "magma", sectors: "5 khu cố định",
+        summary: "Đáy núi lửa (Magmatic Chasm + Kinetic Workshop + Scrapyard). Thiết bị hỏng bị ném xuống hồ dung nham 'biết nói' đã tự phát triển & tự chế tạo.",
+        links: "Rơi từ K8-5 → Khu 9 → Thoát lên Khu 10",
+        subs: [
+          { title: "9-1 → 9-5: Lòng Dung Nham", desc: "Bãi rác dung nham, Xưởng Tự Sinh, Hồ Dung Nham 'Biết Nói' (Sub-area Hốc Xương Thép 9-3 + NPC Kẻ Nhặt Xỉ Thép đổi 3 món thừa lấy 1 món bậc cao), Thác Nham + Challenge (9-4), Tâm Nôi mở đường lên K10." }
+        ]
+      },
+      {
+        id: 10, name: "Sacred Forest", en: "Rừng Thiêng", type: "sub", sectors: "5 khu cố định",
+        summary: "Rừng cổ tĩnh lặng đẩy lùi Nhiễu Huyết, đóng vai trò vùng chuyển tiếp tới Thành Phố Istarion.",
+        links: "Khu 9 → Khu 10 → Khu 11",
+        subs: [
+          { title: "10-1 → 10-5: Rừng Cổ", desc: "Lối thoát tro tàn, Vòng Đá (Sub-area Miếu Rêu Cổ 10-2 có NPC Người Gác Miếu Rêu), Suối Sương Mù (+ Challenge đền đổ), Rặng Cổ Thụ (NPC Lữ Khách Bị Thương), Cổng Thành." }
+        ]
+      },
+      {
+        id: 11, name: "Grand City of Istarion", en: "Thành Phố Lớn Istarion", type: "hub", sectors: "Hub Lớn",
+        summary: "Khu nghỉ hoàn toàn an toàn, không quái, không Sub-area chiến đấu hay Challenge Room (độ khó do NPC phân bổ riêng theo từng Quest).",
+        links: "Khu 10 → Khu 11 → Khu 12",
+        subs: [
+          { title: "5 NPC Chủ chốt", desc: "Trưởng Xưởng Kaelen (Vũ khí/Tech hiếm), Bà Chủ Mara (Tokens/Essence), Học Giả Veren (Core Filter + bản vẽ máy phát sóng), Đấu Sĩ Orin (Fate Stones/Imprints), Thợ Vô Tuyến Lặng Lẽ (thu thập bộ phận cho K13)." },
+          { title: "8 NPC Nhiệm vụ Ngẫu nhiên", desc: "Xoay vòng theo độ khó ★1–★6: (1) Người Đưa Thư Mất Đường, (2) Đầu Bếp Bếp Lửa Ấm, (3) Thợ Săn Tiền Thưởng Vô Danh, (4) Cô Bé Sưu Tập Vỏ Hộp Quà, (5) Kỹ Sư Thử Nghiệm Drone, (6) Người Sửa Đồng Hồ Thành Phố, (7) Thầy Thuốc Dã Chiến, (8) Kẻ Đánh Cược Bàn Slot." }
+        ]
+      },
+      {
+        id: 12, name: "Windbound Steppe", en: "Thảo Nguyên", type: "sub", sectors: "5 khu cố định",
+        summary: "Đồng cỏ mênh mông ngoài tường thành Istarion với cối xay gió cổ và khe nứt sông cạn.",
+        links: "Khu 11 → Khu 12 → Khu 13",
+        subs: [
+          { title: "12-1 → 12-5: Thảo Nguyên Gió", desc: "Ngoại ô Istarion, Đồi Cối Xay Gió (NPC Người Trông Cối Xay + Sub-area Hầm Cối Xay 12-2), Đồng Cỏ (+ Challenge 12-3), Sông Cạn (NPC Kỵ Sĩ Gió Lang Thang đua tốc độ), Trạm Biên Giới." }
+        ]
+      },
+      {
+        id: 13, name: "Deadwood Wastes", en: "Rừng Hoang / Rừng Chết", type: "sub", sectors: "5 khu cố định",
+        summary: "Rừng tiêu điều nhiều cây bị chặt, đại đa số cây đã chết hoặc khô héo. Cần chế tạo máy phát sóng dã chiến để định vị điểm cuối.",
+        links: "Khu 12 → Khu 13 → Khu 14",
+        subs: [
+          { title: "13-1 → 13-5: Rừng Khô", desc: "Bìa rừng đốn hạ, Trạm Phát Sóng Dã Chiến (13-2, NPC Người Tiều Phu Cuối Cùng phụ dựng & thủ máy phát sóng), Nghĩa Địa Cây Khô (+ Challenge 13-3), Bãi Rễ Mục (Sub-area Hốc Cây Cháy 13-4), Ranh Giới." }
+        ]
+      },
+      {
+        id: 14, name: "Snowbound Plateau", en: "Cao Nguyên Tuyết (Chặng 1)", type: "boss", sectors: "5 khu cố định",
+        summary: "Điểm đến cuối cùng đã được định vị. Không có NPC — chặng leo cao cô độc trong bão tuyết để đối đầu trực diện với Ông già Noel.",
+        links: "Khu 13 → Khu 14 → Khu 15",
+        subs: [
+          { title: "14-1 → 14-4: Đường Lên Cao Nguyên", desc: "Chân dốc băng giá, Hẻm Tuyết Lở, Trạm Xe Tuần Lộc (Sub-area Kho Tiếp Tế Đóng Băng 14-3), Cầu Băng (+ Challenge 14-4)." },
+          { title: "14-5: Santa's Stand", desc: "Đối đầu trực diện Ông già Noel, làm sáng tỏ lý do thu hồi quà bị nhiễm và kẻ đứng sau." }
+        ]
+      },
+      {
+        id: 15, name: "Frostpeak Summit", en: "Cao Nguyên Tuyết (Chặng 2)", type: "boss", sectors: "5 khu cố định",
+        summary: "Tầng đỉnh cao nhất của Cao Nguyên Tuyết (Không có NPC) — nơi diễn ra trận quyết chiến cuối cùng với Boss cuối thật sự.",
+        links: "Khu 14 → Khu 15 (Trận cuối)",
+        subs: [
+          { title: "15-1 → 15-4: Đỉnh Bão", desc: "Bậc Thềm Bão Tuyết, Cột Băng (Sub-area Hang Lõi Băng 15-2), Kho Quà Niêm Phong (15-3), Cổng Lõi (+ Challenge Thử Thách Đỉnh Bão 15-4)." },
+          { title: "15-5: The Peak", desc: "Trận quyết chiến cuối cùng với Boss cuối thật sự để chấm dứt nguồn phát Nhiễu Huyết." }
+        ]
+      }
+    ];
+
+    let activeFilter = "all";
+    let selectedId = 0;
+
+    const listEl = document.getElementById("zoneList");
+    const detailEl = document.getElementById("detailPane");
+    const searchEl = document.getElementById("searchInput");
+
+    function renderList() {
+      const q = searchEl.value.trim().toLowerCase();
+      listEl.innerHTML = "";
+      ZONES.filter(z => {
+        if (activeFilter === "hub" && z.type !== "hub") return false;
+        if (activeFilter === "boss" && z.type !== "boss") return false;
+        if (activeFilter === "sub" && z.subs.length < 2 && z.type === "hub") return false;
+        if (!q) return true;
+        return (
+          z.name.toLowerCase().includes(q) ||
+          z.en.toLowerCase().includes(q) ||
+          z.summary.toLowerCase().includes(q) ||
+          z.subs.some(s => (s.title + s.desc).toLowerCase().includes(q))
+        );
+      }).forEach(z => {
+        const div = document.createElement("div");
+        div.className = "zone-item" + (z.id === selectedId ? " selected" : "");
+        const tagClass = z.type === "hub" ? "hub" : (z.type === "magma" ? "magma" : (z.type === "boss" ? "boss" : ""));
+        const tagText = z.type === "hub" ? "An toàn / Hub" : (z.type === "boss" ? "Boss" : (z.type === "magma" ? "Magmatic" : "Khám phá"));
+        div.innerHTML = `
+          <div class="zone-top">
+            <span>Khu ${z.id}: ${z.name}</span>
+            <span class="tag ${tagClass}">${tagText}</span>
+          </div>
+          <div class="zone-meta">
+            <span>${z.en}</span>
+            <span>• ${z.sectors}</span>
+          </div>
+        `;
+        div.onclick = () => { selectedId = z.id; renderList(); renderDetail(); };
+        listEl.appendChild(div);
+      });
+    }
+
+    function renderDetail() {
+      const z = ZONES.find(item => item.id === selectedId) || ZONES[0];
+      const savedNote = localStorage.getItem("harvester_note_" + z.id) || "";
+      detailEl.innerHTML = `
+        <div class="flow-strip">
+          <strong>Mạch liên thông:</strong> ${z.links} &nbsp;|&nbsp; <strong>Hệ thống năng lượng Đại Nhà Máy:</strong> Điện (K6) + Nước biển (K7) + Nhiệt (K9) → K8
+        </div>
+        <div class="detail-card">
+          <h2>Khu ${z.id}: ${z.name} — ${z.en} (${z.sectors})</h2>
+          <p>${z.summary}</p>
+          <div class="sub-grid">
+            ${z.subs.map(s => `<div class="sub-card"><strong>${s.title}</strong>${s.desc}</div>`).join("")}
+          </div>
+        </div>
+        <div class="detail-card">
+          <strong>Ghi chú chỉnh sửa nhanh cho Khu ${z.id} (tự lưu trên trình duyệt):</strong>
+          <textarea class="note-area" id="zoneNote" placeholder="Ghi ý tưởng sửa tên, thêm NPC, chỉnh quái...">${savedNote}</textarea>
+          <div class="action-row">
+            <button class="btn-primary" id="saveNoteBtn">Lưu ghi chú</button>
+            <button class="filter-btn" id="copyMdBtn">Copy tóm tắt Markdown</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("saveNoteBtn").onclick = () => {
+        localStorage.setItem("harvester_note_" + z.id, document.getElementById("zoneNote").value);
+      };
+      document.getElementById("copyMdBtn").onclick = () => {
+        const note = document.getElementById("zoneNote").value;
+        const md = `## Khu ${z.id}: ${z.name} (${z.sectors})\n${z.summary}\n` +
+          z.subs.map(s => `- **${s.title}:** ${s.desc}`).join("\n") +
+          (note ? `\n- **Note chỉnh sửa:** ${note}` : "");
+        navigator.clipboard?.writeText(md);
+      };
+    }
+
+    document.querySelectorAll(".filter-btn[data-filter]").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".filter-btn[data-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderList();
+      };
+    });
+    searchEl.oninput = renderList;
+
+    renderList();
+    renderDetail();
+  </script>
+</body>
+</html>

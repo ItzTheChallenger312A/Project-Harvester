@@ -15,7 +15,19 @@ func _process(delta: float) -> void:
 		flash_timer -= delta
 		if flash_timer <= 0.0 and body_rect:
 			body_rect.color = Color(0.82, 0.28, 0.25, 1.0)
+	_update_dps_readout()
 
+
+func take_damage(amount: float) -> void:
+	last_damage = amount
+	recent_hits.append({"t": Time.get_ticks_msec() / 1000.0, "dmg": amount})
+	flash_timer = 0.1
+	if body_rect:
+		body_rect.color = Color(1.0, 0.92, 0.4, 1.0)
+	_update_dps_readout()
+
+
+func _update_dps_readout() -> void:
 	var now: float = Time.get_ticks_msec() / 1000.0
 	var kept: Array[Dictionary] = []
 	var total: float = 0.0
@@ -29,11 +41,3 @@ func _process(delta: float) -> void:
 	if info_label:
 		info_label.text = "DUMMY\nLast: %.0f\nDPS (3s): %.1f" % [last_damage, dps]
 	dps_updated.emit(last_damage, dps)
-
-
-func take_damage(amount: float) -> void:
-	last_damage = amount
-	recent_hits.append({"t": Time.get_ticks_msec() / 1000.0, "dmg": amount})
-	flash_timer = 0.1
-	if body_rect:
-		body_rect.color = Color(1.0, 0.92, 0.4, 1.0)
